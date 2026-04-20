@@ -1,12 +1,27 @@
 "use client";
 
-import { useActionState } from "react";
+import { useActionState, useEffect } from "react";
+import { usePostHog } from "posthog-js/react";
 import { submitLead, type ActionState } from "./actions";
 
 const initialState: ActionState = { message: "", success: false };
 
 export default function Home() {
-  const [state, formAction, pending] = useActionState(submitLead, initialState);
+  const posthog = usePostHog()
+  const [state, formAction, pending] = useActionState(submitLead, initialState)
+
+  useEffect(() => {
+    if (!state.message) return
+    console.group('[submitLead] 서버 응답 수신')
+    console.log('success:', state.success)
+    console.log('message:', state.message)
+    console.log('timestamp:', new Date().toISOString())
+    console.groupEnd()
+    posthog.capture(state.success ? 'lead_submitted' : 'lead_submit_failed', {
+      success: state.success,
+      message: state.message,
+    })
+  }, [state])
 
   return (
     <div className="min-h-screen bg-gray-50 flex items-center justify-center px-4">
@@ -16,7 +31,22 @@ export default function Home() {
           정보를 입력하시면 담당자가 연락드립니다.
         </p>
 
-        <form action={formAction} className="flex flex-col gap-5">
+        <form
+          action={formAction}
+          onSubmit={(e) => {
+            const form = e.currentTarget
+            const payload = {
+              name: (form.elements.namedItem('name') as HTMLInputElement).value,
+              email: (form.elements.namedItem('email') as HTMLInputElement).value,
+              phone: (form.elements.namedItem('phone') as HTMLInputElement).value,
+            }
+            console.group('[submitLead] 폼 제출 시작')
+            console.log('payload:', payload)
+            console.log('timestamp:', new Date().toISOString())
+            console.groupEnd()
+          }}
+          className="flex flex-col gap-5"
+        >
           <div className="flex flex-col gap-1.5">
             <label htmlFor="name" className="text-sm font-medium text-gray-700">
               이름 <span className="text-red-500">*</span>
