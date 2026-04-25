@@ -20,6 +20,7 @@ export default async function AdminPage() {
                   <th className="text-left px-6 py-3 font-medium text-gray-500">이름</th>
                   <th className="text-left px-6 py-3 font-medium text-gray-500">이메일</th>
                   <th className="text-left px-6 py-3 font-medium text-gray-500">전화번호</th>
+                  <th className="text-left px-6 py-3 font-medium text-gray-500">직무</th>
                   <th className="text-left px-6 py-3 font-medium text-gray-500">접수일시</th>
                   <th className="px-6 py-3" />
                 </tr>
@@ -31,6 +32,7 @@ export default async function AdminPage() {
                     <td className="px-6 py-4 text-gray-900 font-medium">{lead.name}</td>
                     <td className="px-6 py-4 text-gray-700">{lead.email}</td>
                     <td className="px-6 py-4 text-gray-700">{lead.phone}</td>
+                    <td className="px-6 py-4 text-gray-500">{lead.position ?? '-'}</td>
                     <td className="px-6 py-4 text-gray-400">
                       {lead.createdAt.toLocaleString('ko-KR')}
                     </td>

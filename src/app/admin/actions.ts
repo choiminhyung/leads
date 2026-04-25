@@ -11,7 +11,7 @@ export async function getLeads() {
   })
 }
 
-export async function updateLead(id: number, data: { name: string; email: string; phone: string }) {
+export async function updateLead(id: number, data: { name: string; email: string; phone: string; position: string | null }) {
   await db.update(leads).set(data).where(eq(leads.id, id))
   revalidatePath('/admin')
 }

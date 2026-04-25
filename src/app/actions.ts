@@ -15,12 +15,13 @@ export async function submitLead(
   const name = formData.get('name') as string
   const email = formData.get('email') as string
   const phone = formData.get('phone') as string
+  const position = (formData.get('position') as string) || null
 
-  console.log('[submitLead] 수신:', { name, email, phone, at: new Date().toISOString() })
+  console.log('[submitLead] 수신:', { name, email, phone, position, at: new Date().toISOString() })
 
   try {
     console.log('[submitLead] DB insert 시도...')
-    await db.insert(leads).values({ name, email, phone })
+    await db.insert(leads).values({ name, email, phone, position })
     console.log('[submitLead] DB insert 성공')
     return { message: '문의가 접수되었습니다. 담당자가 곧 연락드리겠습니다.', success: true }
   } catch (e) {

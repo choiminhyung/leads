@@ -5,6 +5,7 @@ export const leads = pgTable("leads", {
   name: text().notNull(),
   email: text().notNull(),
   phone: text().notNull(),
+  position: text(),
   createdAt: timestamp().defaultNow().notNull(),
 });
 

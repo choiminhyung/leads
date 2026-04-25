@@ -3,7 +3,7 @@
 import { useActionState } from 'react'
 import { updateLead } from '../actions'
 
-type Lead = { id: number; name: string; email: string; phone: string }
+type Lead = { id: number; name: string; email: string; phone: string; position: string | null }
 
 type State = { message: string; success: boolean }
 
@@ -14,8 +14,9 @@ export default function EditForm({ lead }: { lead: Lead }) {
     const name = formData.get('name') as string
     const email = formData.get('email') as string
     const phone = formData.get('phone') as string
+    const position = (formData.get('position') as string) || null
     try {
-      await updateLead(lead.id, { name, email, phone })
+      await updateLead(lead.id, { name, email, phone, position })
       return { message: '수정되었습니다.', success: true }
     } catch {
       return { message: '오류가 발생했습니다.', success: false }
@@ -58,6 +59,18 @@ export default function EditForm({ lead }: { lead: Lead }) {
           type="tel"
           required
           defaultValue={lead.phone}
+          className="w-full rounded-lg border border-gray-200 px-4 py-2.5 text-sm text-gray-900 outline-none focus:border-gray-900 focus:ring-2 focus:ring-gray-900/10 transition"
+        />
+      </div>
+
+      <div className="flex flex-col gap-1.5">
+        <label htmlFor="position" className="text-sm font-medium text-gray-700">직무</label>
+        <input
+          id="position"
+          name="position"
+          type="text"
+          defaultValue={lead.position ?? ''}
+          placeholder="예) 마케터, 개발자, 대표"
           className="w-full rounded-lg border border-gray-200 px-4 py-2.5 text-sm text-gray-900 outline-none focus:border-gray-900 focus:ring-2 focus:ring-gray-900/10 transition"
         />
       </div>

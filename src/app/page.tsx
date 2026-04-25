@@ -89,6 +89,19 @@ export default function Home() {
             />
           </div>
 
+          <div className="flex flex-col gap-1.5">
+            <label htmlFor="position" className="text-sm font-medium text-gray-700">
+              직무
+            </label>
+            <input
+              id="position"
+              name="position"
+              type="text"
+              placeholder="예) 마케터, 개발자, 대표"
+              className="w-full rounded-lg border border-gray-200 px-4 py-2.5 text-sm text-gray-900 placeholder-gray-400 outline-none focus:border-gray-900 focus:ring-2 focus:ring-gray-900/10 transition"
+            />
+          </div>
+
           {state.message && (
             <p
               className={`text-sm font-medium ${
