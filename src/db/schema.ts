@@ -1,3 +1,4 @@
+import { relations } from "drizzle-orm";
 import { integer, pgTable, serial, text, timestamp } from "drizzle-orm/pg-core";
 
 export const leads = pgTable("leads", {
@@ -16,3 +17,11 @@ export const leadMemos = pgTable("lead_memos", {
   content: text().notNull(),
   createdAt: timestamp().defaultNow().notNull(),
 });
+
+export const leadsRelations = relations(leads, ({ many }) => ({
+  memos: many(leadMemos),
+}));
+
+export const leadMemosRelations = relations(leadMemos, ({ one }) => ({
+  lead: one(leads, { fields: [leadMemos.leadId], references: [leads.id] }),
+}));
